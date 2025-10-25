@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kasir Web</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+  <button id="toggle-mode" class="mode-toggle">🌓 Ganti Mode</button>
+
+  <div class="container">
+    <header>
+      <h1>🛒 Kasir Web</h1>
+    </header>
+
+    <section class="card">
+      <h2>Input Barang</h2>
+      <input type="text" id="nama" placeholder="Nama Barang">
+      <input type="number" id="harga" placeholder="Harga">
+      <input type="number" id="stok" placeholder="Stok">
+      <button onclick="tambahBarang()">➕ Tambah</button>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Barang</h2>
+      <table id="tabel-barang"></table>
+    </section>
+
+    <section class="card">
+      <h2>Transaksi</h2>
+      <select id="pilih-barang"></select>
+      <input type="number" id="jumlah-beli" placeholder="Jumlah">
+      <button onclick="beli()">🛍️ Beli</button>
+      <div id="struk"></div>
+      <button onclick="window.print()">🖨️ Cetak Struk</button>
+    </section>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-mode');
+    const currentMode = localStorage.getItem('mode') || 'dark';
+    document.body.classList.add(currentMode);
+
+    toggleBtn.addEventListener('click', () => {
+      const newMode = document.body.classList.contains('dark') ? 'light' : 'dark';
+      document.body.classList.remove('dark', 'light');
+      document.body.classList.add(newMode);
+      localStorage.setItem('mode', newMode);
+    });
+
+    let barang = [];
+
+    function tambahBarang() {
+      const nama = document.getElementById('nama').value;
+      const harga = parseFloat(document.getElementById('harga').value);
+      const stok = parseInt(document.getElementById('stok').value);
+      if (!nama || isNaN(harga) || isNaN(stok)) return;
+
+      barang.push({ nama, harga, stok });
+      updateTabel();
+      updateDropdown();
+    }
+
+    function updateTabel() {
+      const tabel = document.getElementById('tabel-barang');
+      tabel.innerHTML = '<tr><th>Nama</th><th>Harga</th><th>Stok</th></tr>';
+      barang.forEach(b => {
+        tabel.innerHTML += `<tr><td>${b.nama}</td><td>Rp${b.harga}</td><td>${b.stok}</td></tr>`;
+      });
+    }
+
+    function updateDropdown() {
+      const dropdown = document.getElementById('pilih-barang');
+      dropdown.innerHTML = '';
+      barang.forEach((b, i) => {
+        dropdown.innerHTML += `<option value="${i}">${b.nama}</option>`;
+      });
+    }
+
+    function beli() {
+      const index = document.getElementById('pilih-barang').value;
+      const jumlah = parseInt(document.getElementById('jumlah-beli').value);
+      const b = barang[index];
+      if (jumlah > b.stok || jumlah <= 0) return alert('Jumlah tidak valid');
+
+      b.stok -= jumlah;
+      const total = jumlah * b.harga;
+      document.getElementById('struk').innerHTML += `<p>${b.nama} x${jumlah} = Rp${total}</p>`;
+      updateTabel();
+    }
+  </script>
+</body>
+</html>

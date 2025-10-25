@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Kasir</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body class="login-body dark">
+  <button id="toggle-mode" class="mode-toggle">🌓 Ganti Mode</button>
+  <div class="login-container">
+    <h2>🔐 Login Kasir</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+    <div id="loading" class="loading-spinner" style="display:none;"></div>
+    <p id="login-msg"></p>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-mode');
+    const currentMode = localStorage.getItem('mode') || 'dark';
+    document.body.classList.add(currentMode);
+
+    toggleBtn.addEventListener('click', () => {
+      const newMode = document.body.classList.contains('dark') ? 'light' : 'dark';
+      document.body.classList.remove('dark', 'light');
+      document.body.classList.add(newMode);
+      localStorage.setItem('mode', newMode);
+    });
+
+    function login() {
+      document.getElementById('loading').style.display = 'block';
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+
+      fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ username: u, password: p })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('loading').style.display = 'none';
+        if (data.success) {
+          window.location.href = '/index.html';
+        } else {
+          document.getElementById('login-msg').innerText = '❌ Login gagal.';
+        }
+      })
+      .catch(() => {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('login-msg').innerText = '⚠️ Gagal terhubung ke server.';
+      });
+    }
+  </script>
+</body>
+</html>

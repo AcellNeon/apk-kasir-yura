@@ -1,0 +1,90 @@
+/* === GLOBAL === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* === TOGGLE BUTTON === */
+.mode-toggle {
+  position: fixed !important;
+  top: 20px;
+  right: 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1000;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.mode-toggle:hover {
+  background-color: #388e3c;
+}
+
+/* === DARK MODE === */
+body.dark {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark .card,
+body.dark .login-container {
+  background: rgba(40, 40, 40, 0.85);
+  border: 1px solid #2e7d32;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark input,
+body.dark select {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  border: 1px solid #4caf50;
+}
+
+/* === LIGHT MODE === */
+body.light {
+  background-color: #f4f6f8;
+  color: #2c3e50;
+}
+
+body.light .card,
+body.light .login-container {
+  background-color: white;
+  color: #2c3e50;
+  border: none;
+}
+
+body.light input,
+body.light select {
+  background-color: #fff;
+  color: #2c3e50;
+  border: 1px solid #ccc;
+}
+
+/* === LOGIN PAGE === */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-container {
+  padding: 40px;
+  width: 300px;
+  border-radius: 16px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
